@@ -1,12 +1,12 @@
 import { useStore } from "@nanostores/preact";
 
 import { CollapsibleGroup } from "@components/charsheet/shared/CollapsibleGroup";
+import { groupBy } from "@components/charsheet/shared/groupBy";
 import { HelpPopover } from "@components/charsheet/shared/HelpPopover";
 import { Panel } from "@components/charsheet/shared/Panel";
 import { TabStrip } from "@components/charsheet/shared/TabStrip";
 import { useCollapsibleGroups } from "@components/charsheet/shared/useCollapsibleGroups";
 import { AMMO_CATALOG } from "@scripts/ammo/catalog";
-import { groupBy } from "@components/charsheet/shared/groupBy";
 import type { WeaponTemplate, WeaponType } from "@scripts/weapons/catalog";
 import { WEAPON_CATALOG, WEAPON_TYPE_LABELS } from "@scripts/weapons/catalog";
 import { $customAmmoItems } from "@stores/ammo";

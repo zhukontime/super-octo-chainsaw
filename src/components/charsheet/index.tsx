@@ -1,5 +1,5 @@
 import { useStore } from "@nanostores/preact";
-import { Suspense } from "preact/compat";
+import { lazy, Suspense } from "preact/compat";
 import { useEffect, useState } from "preact/hooks";
 
 import { tabStore } from "@stores/ui";
@@ -9,31 +9,15 @@ import { BodyInfo } from "./common/topbar/BodyInfo";
 import { StatsStrip } from "./common/topbar/StatsStrip";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { TabStrip } from "./shared/TabStrip";
-import { tracedLazy } from "./tracedLazy";
 
 // Deferred
-const WoundIndicator = tracedLazy(
-  "WoundIndicator",
-  () => import("./common/topbar/WoundIndicator"),
-);
-const AwarenessLine = tracedLazy(
-  "AwarenessLine",
-  () => import("./common/topbar/AwarenessLine"),
-);
+const WoundIndicator = lazy(() => import("./common/topbar/WoundIndicator"));
+const AwarenessLine = lazy(() => import("./common/topbar/AwarenessLine"));
 
 // Views
-const CombatView = tracedLazy(
-  "CombatView",
-  () => import("./combat/CombatView"),
-);
-const DossierView = tracedLazy(
-  "DossierView",
-  () => import("./dossier/DossierView"),
-);
-const EquipmentView = tracedLazy(
-  "EquipmentView",
-  () => import("./equipment/EquipmentView"),
-);
+const CombatView = lazy(() => import("./combat/CombatView"));
+const DossierView = lazy(() => import("./dossier/DossierView"));
+const EquipmentView = lazy(() => import("./equipment/EquipmentView"));
 
 const SPA_TABS = [
   { id: "combat", label: "COMBAT" },

@@ -1,5 +1,5 @@
 import { useStore } from "@nanostores/preact";
-import { Suspense } from "preact/compat";
+import { lazy, Suspense } from "preact/compat";
 import { useRef, useState } from "preact/hooks";
 
 import {
@@ -14,35 +14,23 @@ import {
   tabStore,
 } from "@stores/ui";
 
-import { tracedLazy } from "../../tracedLazy";
 import { useAutoExpand } from "./useAutoExpand";
 
-const BottomBarHistory = tracedLazy(
-  "BottomBarHistory",
-  () => import("../../combat/BottomBarHistory"),
-);
-const BottomBarSkills = tracedLazy(
-  "BottomBarSkills",
-  () => import("../../dossier/BottomBarSkills"),
-);
-const BottomBarArmor = tracedLazy(
-  "BottomBarArmor",
+const BottomBarHistory = lazy(() => import("../../combat/BottomBarHistory"));
+const BottomBarSkills = lazy(() => import("../../dossier/BottomBarSkills"));
+const BottomBarArmor = lazy(
   () => import("../../equipment/armor/BottomBarArmor"),
 );
-const BottomBarEquipment = tracedLazy(
-  "BottomBarEquipment",
+const BottomBarEquipment = lazy(
   () => import("../../equipment/gear/BottomBarEquipment"),
 );
-const BottomBarWeapon = tracedLazy(
-  "BottomBarWeapon",
+const BottomBarWeapon = lazy(
   () => import("../../equipment/weapons/BottomBarWeapon"),
 );
-const BottomBarAmmo = tracedLazy(
-  "BottomBarAmmo",
+const BottomBarAmmo = lazy(
   () => import("../../equipment/weapons/BottomBarAmmo"),
 );
-const BottomBarCyber = tracedLazy(
-  "BottomBarCyber",
+const BottomBarCyber = lazy(
   () => import("../../equipment/cyber/BottomBarCyber"),
 );
 

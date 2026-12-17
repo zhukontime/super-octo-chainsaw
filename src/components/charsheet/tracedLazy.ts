@@ -1,9 +1,7 @@
-// Temporary: drop-in replacement for lazy() that logs chunk load timing.
 // Usage: replace `lazy(() => import("./Foo"))` with `tracedLazy("Foo", () => import("./Foo"))`
-// Remove this file when done profiling.
 import { lazy } from "preact/compat";
 
-export function tracedLazy<T extends { default: any }>(
+export function tracedLazy<T extends { default: unknown }>(
   name: string,
   factory: () => Promise<T>,
 ) {

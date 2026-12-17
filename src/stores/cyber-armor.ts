@@ -1,4 +1,6 @@
 import { IMPLANT_TEMPLATES } from "@scripts/armor/catalog";
+import { CYBER_CATALOG } from "@scripts/cyber/catalog";
+
 import type { WearResult } from "./armor/actions";
 import {
   installImplant,
@@ -8,7 +10,6 @@ import {
 } from "./armor/implants";
 import { $ownedArmor } from "./armor/state";
 import { $ownedCyber, discardCyber } from "./cyber";
-import { CYBER_CATALOG } from "@scripts/cyber/catalog";
 
 // --- Install / Uninstall ---
 
