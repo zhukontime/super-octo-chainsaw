@@ -7,7 +7,7 @@ const baseString = "/super-octo-chainsaw/";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://career200.github.io",
+  site: "https://zhukontime.github.io",
   base: baseString,
   integrations: [preact({ devtools: true })],
 });
