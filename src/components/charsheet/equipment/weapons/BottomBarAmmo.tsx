@@ -64,7 +64,11 @@ export default function BottomBarAmmo({ expanded, onToggle }: Props) {
   );
 
   // Add-mode form state
-  const { fields: f, setField, reset } = useFormState({
+  const {
+    fields: f,
+    setField,
+    reset,
+  } = useFormState({
     caliber: "",
     type: "",
     damage: "",

@@ -7,7 +7,9 @@ import { CYBER_CATALOG, type CyberTemplate } from "@scripts/cyber/catalog";
 import { $armorEffects } from "@stores/armor/effects";
 import { $ownedCyber } from "@stores/cyber";
 
-export function useCyberArmorBlockedHint(template: CyberTemplate | null): string | undefined {
+export function useCyberArmorBlockedHint(
+  template: CyberTemplate | null,
+): string | undefined {
   const effects = useStore($armorEffects);
   const cyberItems = useStore($ownedCyber);
 
@@ -33,7 +35,8 @@ export function useCyberArmorBlockedHint(template: CyberTemplate | null): string
     const alreadyInstalled = cyberItems.some(
       (i) =>
         i.installed &&
-        CYBER_CATALOG[i.templateId]?.armorTemplateId === template.armorTemplateId,
+        CYBER_CATALOG[i.templateId]?.armorTemplateId ===
+          template.armorTemplateId,
     );
     if (alreadyInstalled) return "Already installed";
 
@@ -41,7 +44,9 @@ export function useCyberArmorBlockedHint(template: CyberTemplate | null): string
   }, [template, effects, cyberItems]);
 }
 
-export function useSkinweaveSwapWarning(template: CyberTemplate | null): string | undefined {
+export function useSkinweaveSwapWarning(
+  template: CyberTemplate | null,
+): string | undefined {
   const cyberItems = useStore($ownedCyber);
 
   return useMemo(() => {
@@ -52,7 +57,8 @@ export function useSkinweaveSwapWarning(template: CyberTemplate | null): string 
     );
     if (!existing) return undefined;
 
-    const existingName = CYBER_CATALOG[existing.templateId]?.name ?? "current skinweave";
+    const existingName =
+      CYBER_CATALOG[existing.templateId]?.name ?? "current skinweave";
     return `Will replace ${existingName}`;
   }, [template, cyberItems]);
 }

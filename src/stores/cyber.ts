@@ -143,9 +143,7 @@ export function getChildHcRows(
 }
 
 /** Find owned containers that can accept an option, with slot availability. */
-export function getContainersForOption(
-  templateId: string,
-): {
+export function getContainersForOption(templateId: string): {
   container: HydratedCyberItem;
   used: number;
   max: number | null;

@@ -15,7 +15,10 @@ import {
 } from "@stores/cyber";
 import { selectCyber } from "@stores/ui";
 
-import { useCyberArmorBlockedHint, useSkinweaveSwapWarning } from "./useCyberArmorHints";
+import {
+  useCyberArmorBlockedHint,
+  useSkinweaveSwapWarning,
+} from "./useCyberArmorHints";
 import {
   type ContainerChoice,
   useContainerChoices,

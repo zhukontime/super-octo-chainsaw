@@ -12,13 +12,28 @@ import { TabStrip } from "./shared/TabStrip";
 import { tracedLazy } from "./tracedLazy";
 
 // Deferred
-const WoundIndicator = tracedLazy("WoundIndicator", () => import("./common/topbar/WoundIndicator"));
-const AwarenessLine = tracedLazy("AwarenessLine", () => import("./common/topbar/AwarenessLine"));
+const WoundIndicator = tracedLazy(
+  "WoundIndicator",
+  () => import("./common/topbar/WoundIndicator"),
+);
+const AwarenessLine = tracedLazy(
+  "AwarenessLine",
+  () => import("./common/topbar/AwarenessLine"),
+);
 
 // Views
-const CombatView = tracedLazy("CombatView", () => import("./combat/CombatView"));
-const DossierView = tracedLazy("DossierView", () => import("./dossier/DossierView"));
-const EquipmentView = tracedLazy("EquipmentView", () => import("./equipment/EquipmentView"));
+const CombatView = tracedLazy(
+  "CombatView",
+  () => import("./combat/CombatView"),
+);
+const DossierView = tracedLazy(
+  "DossierView",
+  () => import("./dossier/DossierView"),
+);
+const EquipmentView = tracedLazy(
+  "EquipmentView",
+  () => import("./equipment/EquipmentView"),
+);
 
 const SPA_TABS = [
   { id: "combat", label: "COMBAT" },
@@ -42,7 +57,11 @@ export const Charsheet = () => {
         import("./equipment/armor/ArmorSubView"),
         import("./equipment/weapons/WeaponsSubView"),
         import("./equipment/gear/GearPanel"),
-      ]).then(() => console.log(`[idle] prefetch done in ${(performance.now() - t0).toFixed(1)}ms`));
+      ]).then(() =>
+        console.log(
+          `[idle] prefetch done in ${(performance.now() - t0).toFixed(1)}ms`,
+        ),
+      );
     });
     return () => cancelIdleCallback(id);
   }, []);

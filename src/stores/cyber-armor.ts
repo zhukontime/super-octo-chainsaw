@@ -73,8 +73,7 @@ function findInstalledSkinweaveCyber() {
   return $ownedCyber
     .get()
     .find(
-      (i) =>
-        i.installed && CYBER_CATALOG[i.templateId]?.skinweave === true,
+      (i) => i.installed && CYBER_CATALOG[i.templateId]?.skinweave === true,
     );
 }
 

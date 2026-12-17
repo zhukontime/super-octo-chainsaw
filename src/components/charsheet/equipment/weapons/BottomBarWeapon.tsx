@@ -55,7 +55,11 @@ export default function BottomBarWeapon({ expanded, onToggle }: Props) {
   const hasCustomDef = weaponId ? weaponId in customDefs : false;
 
   // Add-mode form state
-  const { fields: f, setField, reset } = useFormState({
+  const {
+    fields: f,
+    setField,
+    reset,
+  } = useFormState({
     name: "",
     description: "",
     cost: "",

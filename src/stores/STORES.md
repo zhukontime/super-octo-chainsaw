@@ -121,6 +121,7 @@ Listener: re-derives `$cyberEffects` on every change (sums HC of `installed: tru
 Lazy-loaded module (imported dynamically when user interacts with cyber-armor install/uninstall). Bridges `$ownedCyber` and `$ownedArmor` for implant armor.
 
 Actions:
+
 - `installCyberArmor(cyberTemplateId, hc)` — looks up `armorTemplateId`, installs armor (skinweave swap if needed), adds OwnedItem to `$ownedCyber`
 - `uninstallCyberArmor(cyberInstanceId)` — removes from both stores
 

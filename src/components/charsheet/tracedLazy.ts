@@ -11,7 +11,9 @@ export function tracedLazy<T extends { default: any }>(
     const t0 = performance.now();
     console.log(`[lazy] ${name} — loading`);
     return factory().then((m) => {
-      console.log(`[lazy] ${name} — ready in ${(performance.now() - t0).toFixed(1)}ms`);
+      console.log(
+        `[lazy] ${name} — ready in ${(performance.now() - t0).toFixed(1)}ms`,
+      );
       return m;
     });
   });

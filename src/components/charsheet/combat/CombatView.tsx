@@ -10,8 +10,14 @@ import { tracedLazy } from "../tracedLazy";
 
 import DefensePanel from "./defense/DefensePanel";
 
-const RangedPanel = tracedLazy("RangedPanel", () => import("./offense/RangedPanel"));
-const MeleePanel = tracedLazy("MeleePanel", () => import("./offense/MeleePanel"));
+const RangedPanel = tracedLazy(
+  "RangedPanel",
+  () => import("./offense/RangedPanel"),
+);
+const MeleePanel = tracedLazy(
+  "MeleePanel",
+  () => import("./offense/MeleePanel"),
+);
 
 const $offenseTab = tabStore("offense-tab", "ranged");
 

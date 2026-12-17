@@ -55,7 +55,11 @@ export default function BottomBarEquipment({ expanded, onToggle }: Props) {
   );
 
   // Add-mode form state
-  const { fields: f, setField, reset } = useFormState({
+  const {
+    fields: f,
+    setField,
+    reset,
+  } = useFormState({
     name: "",
     type: "",
     description: "",

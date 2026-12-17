@@ -51,7 +51,11 @@ export default function BottomBarArmor({ expanded, onToggle }: Props) {
   const hasCustomDef = armorId ? armorId in customDefs : false;
 
   // Add-mode form state
-  const { fields: f, setField, reset } = useFormState({
+  const {
+    fields: f,
+    setField,
+    reset,
+  } = useFormState({
     name: "",
     description: "",
     cost: "",
@@ -228,9 +232,7 @@ export default function BottomBarArmor({ expanded, onToggle }: Props) {
         }
         cost={template.cost != null ? String(template.cost) : ""}
         onCostChange={(v) =>
-          notifyIfRemoved(
-            updateCustomArmor(armorId!, { cost: parseNum(v, 0) }),
-          )
+          notifyIfRemoved(updateCustomArmor(armorId!, { cost: parseNum(v, 0) }))
         }
         availability={template.availability ?? ""}
         onAvailabilityChange={(v) =>

@@ -21,7 +21,8 @@ export function AvailabilitySelect({ value, onChange }: Props) {
           onChange
             ? (e) =>
                 onChange(
-                  (e.target as HTMLSelectElement).value as AvailabilityWithEmpty,
+                  (e.target as HTMLSelectElement)
+                    .value as AvailabilityWithEmpty,
                 )
             : undefined
         }

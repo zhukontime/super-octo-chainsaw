@@ -189,10 +189,16 @@ export function checkLayerFit(
     const partLabel = part.replace("_", " ");
 
     if (counted >= 3) {
-      return { ok: false, reason: `Cannot add more than 3 layers to ${partLabel}` };
+      return {
+        ok: false,
+        reason: `Cannot add more than 3 layers to ${partLabel}`,
+      };
     }
     if (armorType === "hard" && info?.hasHardLayer) {
-      return { ok: false, reason: `Only 1 hard armor allowed per ${partLabel}` };
+      return {
+        ok: false,
+        reason: `Only 1 hard armor allowed per ${partLabel}`,
+      };
     }
   }
   return { ok: true };

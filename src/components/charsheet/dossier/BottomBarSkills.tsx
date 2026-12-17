@@ -30,7 +30,11 @@ export default function BottomBarSkills({ expanded, onToggle }: Props) {
   const entry = skillName ? allSkills[skillName] : null;
 
   // Add-mode form state
-  const { fields: f, setField, reset } = useFormState({
+  const {
+    fields: f,
+    setField,
+    reset,
+  } = useFormState({
     name: "",
     stat: "ref" as SkillStat,
     melee: false,

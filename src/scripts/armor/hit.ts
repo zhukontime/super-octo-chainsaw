@@ -110,7 +110,12 @@ export function calculateDamage(
 }
 
 export function applyHit(bodyPart: BodyPartName, damage: number): DamageResult {
-  const { locationalDegradation, scaledDegradation, skinweaveNoDegradation, skinArmorNoDegradation } = $homerules.get();
+  const {
+    locationalDegradation,
+    scaledDegradation,
+    skinweaveNoDegradation,
+    skinArmorNoDegradation,
+  } = $homerules.get();
   const layers = getBodyPartLayers(bodyPart);
   // getBodyPartLayers already returns only worn armor, just filter for active SP
   const activeBefore = sortByLayerOrder(layers.filter((l) => l.spCurrent > 0));
@@ -138,8 +143,10 @@ export function applyHit(bodyPart: BodyPartName, damage: number): DamageResult {
       if (getImplantSP(impl, bodyPart) > 0) {
         // Skip degradation if homerule protects this implant type
         if (impl.layer === "skinweave") {
-          if (impl.templateId === "skin_armor" && skinArmorNoDegradation) continue;
-          if (impl.templateId !== "skin_armor" && skinweaveNoDegradation) continue;
+          if (impl.templateId === "skin_armor" && skinArmorNoDegradation)
+            continue;
+          if (impl.templateId !== "skin_armor" && skinweaveNoDegradation)
+            continue;
         }
         degrade(impl.id, 1);
       }
