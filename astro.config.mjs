@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 
 import preact from "@astrojs/preact";
 
-export const baseString = "/super-octo-chainsaw/";
+const baseString = "/super-octo-chainsaw/";
 
 // https://astro.build/config
 export default defineConfig({

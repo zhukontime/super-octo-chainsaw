@@ -1,0 +1,6 @@
+overrides:
+  "@preact/preset-vite": 2.10.3
+
+allowBuilds:
+  esbuild: true
+  sharp: true
